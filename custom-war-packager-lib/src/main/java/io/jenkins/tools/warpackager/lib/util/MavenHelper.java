@@ -158,7 +158,7 @@ public class MavenHelper {
 
     /**
      * Installs a local file to the local Maven repository with the given coordinates.
-     * A minimal POM is generated for the artifact.
+     * A minimal POM is created for the artifact.
      */
     public void installFile(File buildDir, DependencyInfo dep, String version, String packaging, File file)
             throws IOException, InterruptedException {
