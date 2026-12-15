@@ -155,6 +155,25 @@ casc:
 There are more options available.
 See the linked demos and the automated tests for examples.
 
+##### Component sources
+
+Jenkins core, plugins and libraries can be taken from the following sources:
+
+* `version` - released version from a Maven repository
+* `git` (with optional `branch` or `commit`) - Git repository which is checked out and built with Maven
+* `dir` - local directory which is built with Maven
+* `url` - prebuilt artifact (e.g. a `.hpi` or `.war` file) downloaded from the specified URL.
+  It can be used for plugins which are not available in Maven repositories, e.g. private or commercial ones.
+  The downloaded file is installed to the local Maven repository with a `256.0-<date>-SNAPSHOT` version.
+
+```yaml
+plugins:
+  - groupId: "com.example.jenkins"
+    artifactId: "my-private-plugin"
+    source:
+      url: https://example.com/jenkins/my-private-plugin.hpi
+```
+
 Please note that given to the build workspace being defaulted to "/build", the Jenkinsfile-runner version used must be at least 1.0-beta-7.
 
 #### Build multi-platform images

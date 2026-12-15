@@ -20,6 +20,7 @@ import javax.annotation.CheckForNull;
 import javax.annotation.Nonnull;
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -42,6 +43,9 @@ import static io.jenkins.tools.warpackager.lib.util.SystemCommandHelper.*;
 public class Builder extends PackagerBase {
 
     private static final Logger LOGGER = Logger.getLogger(Builder.class.getName());
+
+    private static final int URL_CONNECT_TIMEOUT_MS = 30_000;
+    private static final int URL_READ_TIMEOUT_MS = 300_000;
 
     private final File buildRoot;
 
@@ -257,6 +261,24 @@ public class Builder extends PackagerBase {
         return componentBuildDir;
     }
 
+    private void installFromUrl(@Nonnull DependencyInfo dep, @Nonnull String packaging, @Nonnull File componentBuildDir)
+            throws IOException, InterruptedException {
+        String url = dep.source != null ? dep.source.url : null;
+        if (url == null) {
+            throw new IllegalStateException("Installing dependency " + dep + " in URL mode, but URL source is not set");
+        }
+
+        File downloadedFile = new File(componentBuildDir, dep.artifactId + "." + packaging);
+        LOGGER.log(Level.INFO, "Will download {0} from URL: {1}", new Object[] {dep.artifactId, url});
+        org.apache.commons.io.FileUtils.copyURLToFile(new URL(url), downloadedFile,
+                URL_CONNECT_TIMEOUT_MS, URL_READ_TIMEOUT_MS);
+
+        String newVersion = String.format("256.0-%s-SNAPSHOT", new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
+        versionOverrides.put(dep.artifactId, newVersion);
+        LOGGER.log(Level.INFO, "Installing {0} downloaded from URL with version {1}", new Object[] {dep.artifactId, newVersion});
+        mavenHelper.installFile(componentBuildDir, dep, newVersion, packaging, downloadedFile);
+    }
+
     private void buildIfNeeded(@Nonnull DependencyInfo dep, @Nonnull String packaging) throws IOException, InterruptedException {
         buildIfNeeded(dep, packaging,null);
     }
@@ -329,6 +351,10 @@ public class Builder extends PackagerBase {
                 newVersion = String.format("256.0-%s-SNAPSHOT", new SimpleDateFormat("yyyy-MM-dd").format(new Date()));
                 versionOverrides.put(dep.artifactId, newVersion);
                 break;
+            case URL:
+                // Prebuilt artifact, no Maven build required
+                installFromUrl(dep, packaging, componentBuildDir);
+                return;
             default:
                 throw new IOException("Unsupported checkout source: " + dep.source.getType());
         }

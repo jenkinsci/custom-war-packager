@@ -1,0 +1,17 @@
+bundle:
+  groupId: "io.jenkins.tools.war-packager.test"
+  artifactId: "url-source"
+war:
+  groupId: "org.jenkins-ci.main"
+  artifactId: "jenkins-war"
+  source:
+    url: "https://get.jenkins.io/war-stable/2.235.1/jenkins.war"
+plugins:
+  - groupId: "org.jenkins-ci.plugins"
+    artifactId: "matrix-project"
+    source:
+      version: 1.9
+  - groupId: "com.example.jenkins"
+    artifactId: "commercial-plugin"
+    source:
+      url: "https://example.com/plugins/commercial-plugin.hpi"
