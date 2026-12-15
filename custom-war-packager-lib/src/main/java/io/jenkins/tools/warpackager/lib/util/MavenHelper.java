@@ -156,6 +156,22 @@ public class MavenHelper {
         }
     }
 
+    /**
+     * Installs a local file to the local Maven repository with the given coordinates.
+     * A minimal POM is created for the artifact.
+     */
+    public void installFile(File buildDir, DependencyInfo dep, String version, String packaging, File file)
+            throws IOException, InterruptedException {
+        run(buildDir, "install:install-file",
+                "-Dfile=" + file.getAbsolutePath(),
+                "-DgroupId=" + dep.groupId,
+                "-DartifactId=" + dep.artifactId,
+                "-Dversion=" + version,
+                "-Dpackaging=" + packaging,
+                "-DgeneratePom=true",
+                "-q", "-B");
+    }
+
     public void downloadArtifact(File buildDir, DependencyInfo dep, String version, String packaging, File destination)
             throws IOException, InterruptedException {
         run(buildDir, "com.googlecode.maven-download-plugin:download-maven-plugin:1.4.0:artifact",

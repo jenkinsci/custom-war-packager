@@ -16,6 +16,8 @@ public class SourceInfo {
     public String commit;
     @CheckForNull
     public String dir;
+    @CheckForNull
+    public String url;
 
     public boolean isReleasedVersion() {
         return version != null;
@@ -32,6 +34,10 @@ public class SourceInfo {
 
         if (dir != null) {
             return Type.FILESYSTEM;
+        }
+
+        if (url != null) {
+            return Type.URL;
         }
 
         return Type.UNKNOWN;
@@ -52,6 +58,8 @@ public class SourceInfo {
                 return String.format("git: %s, checkout: %s", git, getCheckoutId());
             case FILESYSTEM:
                 return String.format("filesystem: %s", dir);
+            case URL:
+                return String.format("url: %s", url);
             default:
                 return "unknown source";
         }
@@ -61,6 +69,7 @@ public class SourceInfo {
         MAVEN_REPO,
         GIT,
         FILESYSTEM,
+        URL,
         UNKNOWN
     }
 }

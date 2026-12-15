@@ -2,6 +2,8 @@ package io.jenkins.tools.warpackager.lib.impl;
 
 import io.jenkins.tools.warpackager.lib.config.Config;
 import io.jenkins.tools.warpackager.lib.config.DependencyInfo;
+import io.jenkins.tools.warpackager.lib.config.SourceInfo;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.maven.model.Build;
 import org.apache.maven.model.Dependency;
 import org.apache.maven.model.Model;
@@ -55,6 +57,11 @@ public class MavenHPICustomWARPOMGenerator extends POMGenerator {
             for (DependencyInfo plugin : config.plugins) {
                 Dependency pluginDep = plugin.toDependency(versionOverrides);
                 pluginDep.setScope("runtime");
+                if (plugin.source != null && plugin.source.getType() == SourceInfo.Type.URL
+                        && StringUtils.isEmpty(plugin.type)) {
+                    // Only the HPI file is installed for plugins downloaded from URL, there is no JAR artifact
+                    pluginDep.setType("hpi");
+                }
                 model.addDependency(pluginDep);
             }
         }
