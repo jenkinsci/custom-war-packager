@@ -12,4 +12,7 @@ plugins:
   - groupId: "org.jenkins-ci.plugins"
     artifactId: "buildtriggerbadge"
     source:
-      version: 2.10-rc129.5fad9a56d6e9
+      # Incremental builds can be removed from repo.jenkins-ci.org over time.
+      # If this test fails to resolve the plugin, pick a current version from
+      # https://repo.jenkins-ci.org/incrementals/org/jenkins-ci/plugins/buildtriggerbadge/
+      version: 344.vfd55d8b_fe76d

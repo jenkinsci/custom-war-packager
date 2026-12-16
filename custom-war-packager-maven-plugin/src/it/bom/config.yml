@@ -2,7 +2,8 @@ bundle:
   groupId: "io.github.oleg-nenashev"
   artifactId: "mywar"
   description: "Just a WAR auto-generation-sample"
-bomIncludeWar: true
+buildSettings:
+  bomIncludeWar: true
 war:
   groupId: "org.jenkins-ci.main"
   artifactId: "jenkins-war"

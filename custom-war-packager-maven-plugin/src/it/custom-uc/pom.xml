@@ -42,8 +42,6 @@
             </goals>
             <configuration>
               <configFilePath>config.yml</configFilePath>
-              <bom>bom.yml</bom>
-              <environemnt>aws</environemnt>
               <warVersion>1.1-SNAPSHOT</warVersion>
             </configuration>
           </execution>
